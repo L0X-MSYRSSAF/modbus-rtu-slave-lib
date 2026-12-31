@@ -1,6 +1,7 @@
 # modbus-rtu-slave-lib
 
 [![CI](https://github.com/embedded26/modbus-rtu-slave-lib/actions/workflows/ci.yml/badge.svg)](https://github.com/embedded26/modbus-rtu-slave-lib/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/embedded26/modbus-rtu-slave-lib/badge)](https://scorecard.dev/viewer/?uri=github.com/embedded26/modbus-rtu-slave-lib)
 
 A Modbus slave for microcontrollers, for **RTU** (serial) and **TCP**. It is plain C99 without
 dynamic memory. It works with any UART, any network stack, and with or without an RTOS.
