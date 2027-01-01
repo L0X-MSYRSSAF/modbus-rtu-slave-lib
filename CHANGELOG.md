@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 The format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
+### Changed
+
+- Store Modbus CRC16 lookup table in Flash (`PROGMEM`) on AVR targets to save RAM.
+
 
 ### Added
 - The library works in the Arduino IDE and PlatformIO: `library.properties`, `library.json`, and the sketch
