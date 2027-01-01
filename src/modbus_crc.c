@@ -6,14 +6,11 @@
 #ifdef __AVR__
 #include <avr/pgmspace.h>
 #define CRC_TABLE_ATTR PROGMEM
-#define CRC_TABLE_READ(i) pgm_read_word(&MODBUS_CRC16_TABLE[(i)]
+#define CRC_TABLE_READ(i) pgm_read_word(&MODBUS_CRC16_TABLE[(i)])
 #else
 #define CRC_TABLE_ATTR
 #define CRC_TABLE_READ(i) MODBUS_CRC16_TABLE[(i)]
 #endif
-
-
-
 
 /*
  * Precomputed lookup table for polynomial 0xA001 (the bit-reversed form of
@@ -69,10 +66,11 @@ static const uint16_t MODBUS_CRC16_TABLE[256] CRC_TABLE_ATTR = {
 
 uint16_t modbus_crc16_update(uint16_t crc, uint8_t byte)
 {
-    const uint8_t index = (uint8_t)((crc ^ (uint16_t)byte) & 0xFFU);                  
-    
-    return (uint16_t)((crc >> 8) ^ CRC_TABLE_READ(index);
- }
+    const uint8_t index = (uint8_t)((crc ^ (uint16_t)byte) & 0xFFU);
+
+    return (uint16_t)((crc >> 8) ^ CRC_TABLE_READ(index));
+}
+
 
 uint16_t modbus_crc16(const uint8_t *data, size_t len)
 {
